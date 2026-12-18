@@ -1,11 +1,13 @@
 # QBit Help
 
+**Local candidate** 0.1.0-RC.4 uses Java 21 and QQQ 4.3.0-RC.1 through `qbit-build-parent` 3.0.0-RC.1. The pinned Gitea workflow runs verification with publishing disabled.
+
 The authoring experience for QQQ in-app help: a **Help** app, coverage dashboard, and standard record/table actions. Storage, application, targeting, rendering, and search stay in QQQ core. This qbit adds no tables, filesystem storage, HTTP routes, HTML widgets, or other-qbit dependencies.
 
 ## Requirements and installation
 
 - Java 21 and `qbit-build-parent` 2.0.0.
-- QQQ `4.1.0-RC.11` with help bundles (QRun-IO/qqq#1198), available from the configured Maven repository. Full verification and coverage checks run against this published dependency; a local stand-in is no longer required.
+- QQQ `4.3.0-RC.1` with help bundles.
 - A QQQ UI using `/qqq/v1`, including its widget and process endpoints. Next supplies the help renderer and in-context author mode.
 - A host backend supporting the standard core `helpContent` table. The host owns database schema creation/migration; the producer defines metadata, not database DDL.
 
@@ -13,7 +15,7 @@ The authoring experience for QQQ in-app help: a **Help** app, coverage dashboard
 <dependency>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-help</artifactId>
-   <version>0.1.0-SNAPSHOT</version>
+   <version>0.1.0-RC.4</version>
 </dependency>
 ```
 
@@ -122,9 +124,18 @@ Roles: `ALL_SCREENS`, `READ_SCREENS`, `WRITE_SCREENS`, `QUERY_SCREEN`, `VIEW_SCR
 ## Build and design
 
 ```sh
-./mvnw -o -Dqqq.version=4.1.0-help2-SNAPSHOT verify
+./mvnw -o verify
 ```
 
 On Windows use `mvnw.cmd`. The wrapper pins Maven 3.9.11 because Maven 3.10 rejects the current build parent's unresolved `${revision}` POM. `mvn -o verify` works with Maven 3.9.11 on PATH. Verification runs JUnit 5/AssertJ memory-backend integration tests, Checkstyle, and JaCoCo gates of 70% instructions and 90% classes.
 
 See [design](docs/DESIGN.md), [core follow-ups](docs/CORE-FOLLOWUPS.md), and [session state](docs/SESSION-STATE.md). Apache-2.0; see [LICENSE](LICENSE).
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `bash ./mvnw -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-help:0.1.0-RC.4` to a test application. The entry point is `com.kingsrook.qbits.help.HelpQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

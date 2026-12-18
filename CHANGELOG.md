@@ -13,6 +13,8 @@
 - JUnit 5/AssertJ memory-backend integration tests, Checkstyle, JaCoCo gates, Maven 3.9.11 wrapper, and authoring/design documentation.
 
 ### Changed
+- Build 0.1.0-RC.4 locally with QQQ 4.3.0-RC.1 and `qbit-build-parent` 3.0.0-RC.1. Keep Gitea publishing disabled.
+- Correct the packaged Help notice and keep browser support enabled in Gitea.
 
 - Replaced the extension-template scaffold with `com.kingsrook.qbits.help`, artifact `qbit-help`, version `0.1.0-SNAPSHOT`.
 - Replaced Apply help changes now with core bundle sync, accept upstream, and keep mine actions, retaining standard Review/Result screens.
