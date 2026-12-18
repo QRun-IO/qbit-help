@@ -28,6 +28,8 @@ package com.kingsrook.qbits.help;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.helpcontent.HelpContent;
 import com.kingsrook.qqq.backend.core.model.helpcontent.HelpContentMetaDataProvider;
@@ -51,6 +53,8 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
  *******************************************************************************/
 public class HelpQBitProducer implements QBitMetaDataProducer<HelpQBitConfig>
 {
+   private static final String VERSION = ResourceBundle.getBundle("com.kingsrook.qbits.help.artifact", Locale.ROOT).getString("version");
+
    private HelpQBitConfig qBitConfig;
    private String namespace;
 
@@ -107,7 +111,7 @@ public class HelpQBitProducer implements QBitMetaDataProducer<HelpQBitConfig>
    public QBitMetaData getQBitMetaData()
    {
       return (new QBitMetaData().withGroupId("com.kingsrook.qbits").withArtifactId("qbit-help")
-         .withVersion("0.1.0-SNAPSHOT").withNamespace(namespace).withConfig(qBitConfig));
+         .withVersion(VERSION).withNamespace(namespace).withConfig(qBitConfig));
    }
 
 
